@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121815">
+  <title>Maps</title>
+  <link rel="icon" href="./static/favicon.ico">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body>
+  <main class="gallery shell">
+    <nav class="region-nav" id="region-nav" aria-labelledby="region-nav-title" hidden>
+      <h2 class="region-nav-title" id="region-nav-title">Regions</h2>
+      <ul class="region-links" id="region-links"></ul>
+    </nav>
+    <div class="collection" id="collection">
+      <p class="collection-status" id="collection-status" role="status"></p>
+      <noscript><p class="collection-status">Enable JavaScript to browse the maps.</p></noscript>
+    </div>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <header class="viewer-header">
+      <div class="viewer-heading">
+        <p class="viewer-region" id="viewer-region"></p>
+        <h2 class="viewer-title" id="viewer-title"></h2>
+      </div>
+      <a class="control download" id="download" download>Download original</a>
+      <form method="dialog">
+        <button class="control icon-button" value="close" aria-label="Close viewer" autofocus>×</button>
+      </form>
+    </header>
+    <div class="viewer-scroll" id="viewer-scroll" tabindex="0" aria-label="Scrollable map">
+      <div class="viewer-stage">
+        <img class="viewer-image" id="viewer-image" alt="" draggable="false" hidden>
+        <p class="viewer-status" id="viewer-status" role="status"></p>
+      </div>
+    </div>
+    <footer class="viewer-toolbar">
+      <div class="control-group" id="page-controls" aria-label="PDF pages" role="group" hidden>
+        <button class="control icon-button" id="previous-page" type="button" aria-label="Previous page">‹</button>
+        <span class="control-label" id="page-number" aria-live="polite"></span>
+        <button class="control icon-button" id="next-page" type="button" aria-label="Next page">›</button>
+      </div>
+      <div class="control-group" aria-label="Zoom" role="group">
+        <button class="control icon-button" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <span class="control-label zoom-value" id="zoom-value" aria-live="polite"></span>
+        <button class="control icon-button" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button class="control" id="zoom-fit" type="button">Fit</button>
+      </div>
+    </footer>
+  </dialog>
+</body>
+</html>
